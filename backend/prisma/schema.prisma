@@ -1,40 +1,81 @@
 generator client {
   provider = "prisma-client-js"
 }
-
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
-
 model Usuario {
-  id             Int         @id @default(autoincrement())
-  nome           String
-  email          String      @unique
-  senhaHash      String
-  mesasMestradas Mesa[]
-  inscricoes     Inscricao[]
+  id                  Int          @id @default(autoincrement())
+  nome                String
+  email               String       @unique
+  senhaHash           String
+  mesasMestradas      Mesa[]
+  inscricoes          Inscricao[]
+  personagens         Personagem[]
+  presencas           Presenca[]
+  avaliacoesFeitas    Avaliacao[]  @relation("AvaliacaoAutor")
+  avaliacoesRecebidas Avaliacao[]  @relation("AvaliacaoAlvo")
 }
-
 model Mesa {
-  id         Int         @id @default(autoincrement())
-  titulo     String
-  sistema    String
-  descricao  String
-  dataHora   DateTime
-  vagas      Int
-  mestreId   Int
-  mestre     Usuario     @relation(fields: [mestreId], references: [id])
-  inscricoes Inscricao[]
+  id          Int          @id @default(autoincrement())
+  titulo      String
+  sistema     String
+  descricao   String
+  dataHora    DateTime
+  vagas       Int
+  mestreId    Int
+  mestre      Usuario      @relation(fields: [mestreId], references: [id])
+  inscricoes  Inscricao[]
+  personagens Personagem[]
+  sessoes     Sessao[]
 }
-
 model Inscricao {
   id        Int     @id @default(autoincrement())
   mesaId    Int
   usuarioId Int
   status    String  @default("confirmada")
-  mesa      Mesa    @relation(fields: [mesaId], references: [id])
+  mesa      Mesa    @relation(fields: [mesaId], references: [id], onDelete: Cascade)
   usuario   Usuario @relation(fields: [usuarioId], references: [id])
-
   @@unique([mesaId, usuarioId])
+}
+model Personagem {
+  id        Int     @id @default(autoincrement())
+  nome      String
+  classe    String
+  nivel     Int     @default(1)
+  notas     String  @default("")
+  ficha     Json    @default("{}")
+  mesaId    Int
+  usuarioId Int
+  mesa      Mesa    @relation(fields: [mesaId], references: [id], onDelete: Cascade)
+  usuario   Usuario @relation(fields: [usuarioId], references: [id])
+  @@unique([mesaId, usuarioId])
+}
+model Sessao {
+  id        Int        @id @default(autoincrement())
+  mesaId    Int
+  data      DateTime
+  resumo    String     @default("")
+  mesa      Mesa       @relation(fields: [mesaId], references: [id], onDelete: Cascade)
+  presencas Presenca[]
+}
+model Presenca {
+  id        Int     @id @default(autoincrement())
+  sessaoId  Int
+  usuarioId Int
+  presente  Boolean @default(true)
+  sessao    Sessao  @relation(fields: [sessaoId], references: [id], onDelete: Cascade)
+  usuario   Usuario @relation(fields: [usuarioId], references: [id])
+  @@unique([sessaoId, usuarioId])
+}
+model Avaliacao {
+  id         Int     @id @default(autoincrement())
+  autorId    Int
+  alvoId     Int
+  nota       Int
+  comentario String  @default("")
+  autor      Usuario @relation("AvaliacaoAutor", fields: [autorId], references: [id])
+  alvo       Usuario @relation("AvaliacaoAlvo", fields: [alvoId], references: [id])
+  @@unique([autorId, alvoId])
 }

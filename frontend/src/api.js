@@ -2,7 +2,7 @@ import axios from "axios";
 import { adaptadorMock, rotaSimulada } from "./mock.js";
 
 // Mude para false quando o backend do Nicolas estiver pronto
-const USAR_MOCK = true;
+const USAR_MOCK = false;
 
 const api = axios.create({ baseURL: "http://localhost:3000" });
 
