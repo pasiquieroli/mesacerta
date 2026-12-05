@@ -28,10 +28,20 @@ export default function FichaCampos({ modelo, ficha, aoMudar, somenteLeitura }) 
     });
   }
 
-  function mudarEstatistica(chave, valor) {
-    mudar("estatisticas", { ...ficha.estatisticas, [chave]: limitar(valor, 0, 99) });
+    function mudarRecurso(chave, campo, valor) {
+    const atual = ficha.recursos[chave];
+    const novo = { ...atual, [campo]: limitar(valor, campo === "max" ? 1 : 0, 999) };
+    // O valor atual nunca passa do máximo
+    if (novo.atual > novo.max) novo.atual = novo.max;
+    mudar("recursos", { ...ficha.recursos, [chave]: novo });
   }
 
+  function ajustarRecurso(chave, delta) {
+    const r = ficha.recursos[chave];
+    const atual = Math.min(r.max, Math.max(0, r.atual + delta));
+    mudar("recursos", { ...ficha.recursos, [chave]: { ...r, atual } });
+  }
+  
   function rolar(rotulo, valor) {
     setRolagem({ rotulo, ...rolarAtributo(modelo, valor) });
   }
@@ -90,7 +100,7 @@ export default function FichaCampos({ modelo, ficha, aoMudar, somenteLeitura }) 
       )}
 
       <h2>Recursos e combate</h2>
-      {modelo.recursos.map((r) => {
+       {modelo.recursos.map((r) => {
         const { atual, max: maximo } = ficha.recursos[r.chave];
         const pct = maximo > 0 ? Math.min(100, Math.max(0, (atual / maximo) * 100)) : 0;
         return (
@@ -107,6 +117,7 @@ export default function FichaCampos({ modelo, ficha, aoMudar, somenteLeitura }) 
                 <input
                   type="number"
                   min="0"
+                  max={maximo}
                   value={atual}
                   disabled={somenteLeitura}
                   onChange={(e) => mudarRecurso(r.chave, "atual", e.target.value)}
@@ -122,6 +133,17 @@ export default function FichaCampos({ modelo, ficha, aoMudar, somenteLeitura }) 
                   onChange={(e) => mudarRecurso(r.chave, "max", e.target.value)}
                 />
               </label>
+              {!somenteLeitura &&
+                [-5, -1, 1, 5].map((d) => (
+                  <button
+                    type="button"
+                    key={d}
+                    className="secundario"
+                    onClick={() => ajustarRecurso(r.chave, d)}
+                  >
+                    {d > 0 ? `+${d}` : d}
+                  </button>
+                ))}
             </div>
           </div>
         );

@@ -274,3 +274,37 @@ textarea {
   align-items: center;
   margin: 4px 0;
 }
+
+.dados-faces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.dados-faces .face {
+  background: var(--secundario);
+}
+
+.dados-faces .face.ativo {
+  background: var(--primario);
+  outline: 2px solid var(--link);
+}
+
+.resultado-dado {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px;
+  margin: 12px 0;
+  border-radius: 8px;
+  background: var(--etiqueta-fundo);
+  color: var(--etiqueta-texto);
+}
+
+.resultado-dado .grande {
+  font-size: 40px;
+  font-weight: bold;
+  min-width: 70px;
+  text-align: center;
+}

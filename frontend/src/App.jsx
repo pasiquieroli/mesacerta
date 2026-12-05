@@ -10,6 +10,7 @@ import PersonagemFicha from "./pages/PersonagemFicha";
 import MeusPersonagens from "./pages/MeusPersonagens";
 import Agenda from "./pages/Agenda";
 import Layout from "./components/Layout";
+import PaginaDados from "./pages/Dados";
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           <Route path="/mesas/:id/personagens/:pid" element={<PersonagemFicha />} />
           <Route path="/agenda" element={<Agenda />} />
           <Route path="/personagens" element={<MeusPersonagens />} />
+          <Route path="/dados" element={<PaginaDados />} />
         </Route>
       </Routes>
     </BrowserRouter>

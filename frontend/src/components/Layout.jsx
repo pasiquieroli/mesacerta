@@ -40,6 +40,7 @@ export default function Layout() {
         <Link to="/mesas/nova">Criar mesa</Link>
         <Link to="/agenda">Minha agenda</Link>
         <Link to="/personagens">Meus personagens</Link>
+        <Link to="/dados">Dados</Link>
         <span className="espaco" />
         <span>Olá, {usuario.nome}</span>
         <button className="tema" onClick={alternarTema}>

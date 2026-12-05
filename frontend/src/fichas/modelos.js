@@ -118,8 +118,11 @@ export function normalizarFicha(modelo, f) {
   const base = fichaVazia(modelo);
   const x = f || {};
   const recursos = {};
-  Object.keys(base.recursos).forEach((k) => {
-    recursos[k] = { ...base.recursos[k], ...((x.recursos || {})[k] || {}) };
+    Object.keys(base.recursos).forEach((k) => {
+    const r = { ...base.recursos[k], ...((x.recursos || {})[k] || {}) };
+    // Fichas antigas ou vindas do servidor também respeitam o limite
+    r.atual = Math.min(Number(r.atual), Number(r.max));
+    recursos[k] = r;
   });
   return {
     atributos: { ...base.atributos, ...(x.atributos || {}) },

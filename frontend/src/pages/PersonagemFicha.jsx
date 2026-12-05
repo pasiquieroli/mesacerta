@@ -3,6 +3,7 @@ import { Link, useNavigate, useOutletContext, useParams } from "react-router-dom
 import api from "../api";
 import FichaCampos from "../components/FichaCampos";
 import { modeloPara, normalizarFicha } from "../fichas/modelos";
+import Dados from "../components/Dados";
 
 export default function PersonagemFicha() {
   const { id, pid } = useParams();
@@ -136,6 +137,9 @@ export default function PersonagemFicha() {
         aoMudar={mudarFicha}
         somenteLeitura={!ehDono}
       />
+
+      <h2>Rolador de dados</h2>
+      <Dados />
 
       {ehDono && (
         <div className="linha">
