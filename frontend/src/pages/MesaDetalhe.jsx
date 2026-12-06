@@ -126,10 +126,13 @@ export default function MesaDetalhe() {
           </button>
         )}
         {(mesa.souMestre || mesa.inscrito) && (
-          <p>
-            <Link to={`/mesas/${id}/personagens`}>Ver personagens da mesa</Link>
+          <p className="linha">
+            <Link to={`/mesas/${id}/personagens`}>Ver personagens</Link>
+            <Link to={`/mesas/${id}/sessoes`}>Sessões e presença</Link>
+            <Link to={`/mesas/${id}/participantes`}>Participantes</Link>
           </p>
         )}
+
         {mensagem && <p className="ok">{mensagem}</p>}
         {erro && <p className="erro">{erro}</p>}
       </div>

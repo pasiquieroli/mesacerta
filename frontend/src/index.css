@@ -308,3 +308,21 @@ textarea {
   min-width: 70px;
   text-align: center;
 }
+
+.estrelas {
+ color: #e0a800;
+ letter-spacing: 2px;
+}
+.etiqueta.ausente {
+ background: var(--lotada-fundo);
+ color: var(--lotada-texto);
+}
+.checagem {
+ display: flex;
+ gap: 8px;
+  align-items: center;
+ margin: 4px 0;
+}
+.checagem input {
+ width: auto;
+}
